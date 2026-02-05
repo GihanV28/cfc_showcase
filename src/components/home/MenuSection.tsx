@@ -21,7 +21,7 @@ interface MenuSectionProps {
 
 export default function MenuSection({ categories }: MenuSectionProps) {
   // Fallback categories if none provided
-  const defaultCategories = [
+  const defaultCategories: Category[] = [
     { _id: '1', name: 'Breakfast', slug: 'breakfast', tagline: 'Start your day with our delicious breakfast options' },
     { _id: '2', name: 'Lunch', slug: 'lunch', tagline: 'Hearty meals to fuel your afternoon' },
     { _id: '3', name: 'Dinner', slug: 'dinner', tagline: 'Elegant evening dining experiences' },

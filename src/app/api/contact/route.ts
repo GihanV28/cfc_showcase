@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     const { data, error } = await resend.emails.send({
       from: 'Ceylon Food Corner <noreply@ceylongrp.com>',
       to: ['info.cfc@ceylongrp.com'],
-      replyTo: email,
+      reply_to: email,
       subject: `New Contact Form Submission from ${name}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
