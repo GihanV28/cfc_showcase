@@ -29,10 +29,10 @@ export const location = defineType({
     }),
     defineField({
       name: 'telegramHandle',
-      title: 'Telegram Handle',
+      title: 'Telegram Handle (Optional)',
       type: 'string',
-      description: 'Telegram username without @ (e.g., ceylon_food_colombo)',
-      validation: (Rule) => Rule.required(),
+      description: 'Optional: Telegram username without @ (e.g., ceylon_food_restaurant)',
+      // Removed required validation - not needed for view-only menu display
     }),
     defineField({
       name: 'address',

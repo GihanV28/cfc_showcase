@@ -1,12 +1,19 @@
 'use client'
 
 import { useState } from 'react'
-import { MapPin, Phone, Mail, Send } from 'lucide-react'
+import { MapPin, Phone, Mail } from 'lucide-react'
 import { toast } from 'sonner'
 import Button from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import { Textarea } from '@/components/ui/Input'
 import Card from '@/components/ui/Card'
+import { useLocationStore } from '@/lib/stores/locationStore'
+
+// Location-specific addresses
+const locationAddresses: Record<string, string> = {
+  'ceylon-restaurant': 'Ceylon Restaurant, Sea side, Village 06,\nDistrict 04. Sihanoukville, Sihanouk province',
+  'ceylon-outlet': 'Ceylon Outlet, B05, Lek muoy, Sangkat 1,\nPreah Sihanouk, Cambodia',
+}
 
 export default function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -15,11 +22,22 @@ export default function ContactSection() {
     email: '',
     message: '',
   })
-  
+
+  const { selectedLocation } = useLocationStore()
+
+  // Get the address based on selected location
+  const getLocationAddress = () => {
+    if (selectedLocation?.slug && locationAddresses[selectedLocation.slug]) {
+      return locationAddresses[selectedLocation.slug]
+    }
+    // Default address if no location selected
+    return 'Ceylon Food Corner\nSihanoukville, Cambodia'
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -28,11 +46,11 @@ export default function ContactSection() {
         },
         body: JSON.stringify(formData),
       })
-      
+
       if (!response.ok) {
         throw new Error('Failed to send message')
       }
-      
+
       toast.success('Message sent successfully!')
       setFormData({ name: '', email: '', message: '' })
     } catch (error) {
@@ -41,22 +59,22 @@ export default function ContactSection() {
       setIsSubmitting(false)
     }
   }
-  
+
   const contactInfo = [
     {
       icon: MapPin,
       label: 'Location',
-      value: '123 Culinary Street, Food District\nGourmet City, FC 12345',
+      value: getLocationAddress(),
     },
     {
       icon: Phone,
       label: 'Phone',
-      value: '+1 (234) 567-8900',
+      value: '+855 95 386 475',
     },
     {
       icon: Mail,
       label: 'Email',
-      value: 'hello@xeono.com',
+      value: 'info.cfc@ceylongrp.com',
     },
   ]
   
@@ -91,15 +109,6 @@ export default function ContactSection() {
               ))}
             </div>
             
-            {/* Telegram Button */}
-            <Button
-              variant="primary"
-              className="w-full sm:w-auto"
-              onClick={() => window.open('https://t.me/ceylon_food_corner', '_blank')}
-            >
-              <Send className="w-5 h-5" />
-              Connect with us on Telegram
-            </Button>
           </div>
           
           {/* Contact Form */}

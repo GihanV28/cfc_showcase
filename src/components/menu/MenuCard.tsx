@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import { formatCurrency } from '@/lib/utils/formatters'
-import Card from '@/components/ui/Card'
 import { getCardImageUrl } from '@/sanity/lib/image'
 
 interface MenuCardProps {
@@ -19,9 +18,9 @@ interface MenuCardProps {
 
 export default function MenuCard({ item }: MenuCardProps) {
   return (
-    <Card hover className="flex flex-col h-full">
+    <div className="rounded-xl overflow-hidden bg-gradient-to-b from-purple-900/20 to-[#0D0D12] border border-purple-500/20 hover:border-purple-500/40 transition-all duration-300 hover:shadow-[0_0_30px_rgba(139,92,246,0.15)] flex flex-col h-full">
       {/* Image */}
-      <div className="relative aspect-[4/3] bg-background-tertiary">
+      <div className="aspect-[4/3] relative bg-[#1A1A24]">
         {item.image ? (
           <Image
             src={getCardImageUrl(item.image) || ''}
@@ -30,8 +29,8 @@ export default function MenuCard({ item }: MenuCardProps) {
             className="object-cover"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="text-text-muted text-sm">No image</div>
+          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-purple-900/30 to-amber-900/20">
+            <div className="text-gray-600 text-sm">No image</div>
           </div>
         )}
       </div>
@@ -39,25 +38,26 @@ export default function MenuCard({ item }: MenuCardProps) {
       {/* Content */}
       <div className="p-4 flex flex-col flex-grow">
         {/* Name */}
-        <h3 className="text-lg font-semibold text-white mb-1">
+        <h3 className="text-base font-semibold text-white mb-1">
           {item.name}
         </h3>
 
         {/* Description */}
-        <p className="text-sm text-text-muted line-clamp-2 mb-4 flex-grow">
+        <p className="text-sm text-gray-500 line-clamp-2 mb-4 flex-grow">
           {item.description}
         </p>
 
         {/* Price */}
-        <div className="pt-2 border-t border-primary/10">
-          <span className="text-accent font-semibold text-sm">
+        <div>
+          <span className="text-amber-400 text-sm font-medium">
             LKR
           </span>
-          <span className="text-accent font-bold text-xl ml-1">
+          <br />
+          <span className="text-amber-400 font-bold text-xl">
             {formatCurrency(item.price)}
           </span>
         </div>
       </div>
-    </Card>
+    </div>
   )
 }

@@ -5,9 +5,10 @@ export interface Location {
   _type: 'location'
   name: string
   slug: string
-  telegramHandle: string
-  address: string
-  phone: string
+  telegramHandle?: string  // Optional - not needed for view-only menus
+  address?: string
+  phone?: string
+  email?: string
   isActive: boolean
 }
 

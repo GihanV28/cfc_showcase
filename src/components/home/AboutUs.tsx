@@ -17,10 +17,11 @@ export default function AboutUs() {
           <div className="relative">
             <div className="aspect-square rounded-2xl overflow-hidden">
               <Image
-                src="/about-image.jpg"
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1000&auto=format&fit=crop"
                 alt="About Ceylon Food Corner"
                 fill
                 className="object-cover"
+                unoptimized
               />
             </div>
             {/* Decorative element */}
@@ -36,15 +37,15 @@ export default function AboutUs() {
             
             <div className="space-y-4 text-text-secondary leading-relaxed">
               <p>
-                At Canvas Box, we believe that food is more than sustenance—it&apos;s
+                At Ceylon Food Corner, we believe that food is more than sustenance—it&apos;s
                 an experience, a celebration, and a connection to cherished
-                moments. Founded with a passion for culinary excellence, we bring
+                moments. Founded with a passion for authentic Sri Lankan cuisine, we bring
                 you a diverse menu crafted from the finest ingredients.
               </p>
               <p>
-                Our team of expert chefs combines traditional techniques with
-                modern innovation to create dishes that delight your senses.
-                Whether it&apos;s a quiet breakfast, a business lunch, or a grand
+                Our team of expert chefs combines traditional Sri Lankan recipes with
+                modern presentation to create dishes that delight your senses.
+                Whether it&apos;s a hearty breakfast, a flavorful lunch, or a grand
                 celebration, we&apos;re here to make every meal memorable.
               </p>
             </div>

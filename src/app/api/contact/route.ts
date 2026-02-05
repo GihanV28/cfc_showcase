@@ -27,8 +27,8 @@ export async function POST(request: NextRequest) {
 
     // Send email via Resend
     const { data, error } = await resend.emails.send({
-      from: 'Ceylon Food Corner <noreply@yourdomain.com>',
-      to: ['contact@ceylonfoodcorner.com'], // Replace with actual email
+      from: 'Ceylon Food Corner <noreply@ceylongrp.com>',
+      to: ['info.cfc@ceylongrp.com'],
       replyTo: email,
       subject: `New Contact Form Submission from ${name}`,
       html: `

@@ -23,13 +23,12 @@ export const metadata: Metadata = {
     template: '%s | Ceylon Food Corner',
   },
   description:
-    'Experience the finest Sri Lankan cuisine at Ceylon Food Corner. Order online from our Colombo and Kandy branches for delivery or takeaway.',
+    'Experience the finest Sri Lankan cuisine at Ceylon Food Corner. Browse our menu from Ceylon Restaurant and Ceylon Outlet branches.',
   keywords: [
     'Sri Lankan food',
     'Ceylon cuisine',
-    'food delivery',
-    'Colombo restaurant',
-    'Kandy restaurant',
+    'Ceylon Restaurant',
+    'Ceylon Outlet',
     'rice and curry',
     'kottu',
     'Sri Lankan restaurant',
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
     siteName: 'Ceylon Food Corner',
     title: 'Ceylon Food Corner - Authentic Sri Lankan Cuisine',
     description:
-      'Experience the finest Sri Lankan cuisine at Ceylon Food Corner. Order online from our Colombo and Kandy branches.',
+      'Experience the finest Sri Lankan cuisine at Ceylon Food Corner. Browse our menu from Ceylon Restaurant and Ceylon Outlet branches.',
     images: [
       {
         url: '/og-image.png',
@@ -55,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Ceylon Food Corner',
-    description: 'Authentic Sri Lankan Cuisine - Order Online',
+    description: 'Authentic Sri Lankan Cuisine',
   },
   robots: {
     index: true,
@@ -69,14 +68,14 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-background antialiased">
+    <html lang="en" className={`${poppins.variable} ${inter.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen bg-[#0A0A0F] antialiased" suppressHydrationWarning>
         {children}
         <Toaster
           position="top-right"
           toastOptions={{
             style: {
-              background: '#16161E',
+              background: '#1A1A24',
               border: '1px solid rgba(139, 92, 246, 0.2)',
               color: '#fff',
             },

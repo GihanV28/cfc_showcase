@@ -101,18 +101,18 @@ export const structure = (S: StructureBuilder) =>
             .title('Locations')
             .items([
               S.listItem()
-                .title('Colombo Menu')
+                .title('Ceylon Restaurant Menu')
                 .child(
                   S.documentList()
-                    .title('Colombo Items')
-                    .filter('_type == "menuItem" && "colombo" in locations[]->slug.current')
+                    .title('Ceylon Restaurant Items')
+                    .filter('_type == "menuItem" && "ceylon-restaurant" in locations[]->slug.current')
                 ),
               S.listItem()
-                .title('Kandy Menu')
+                .title('Ceylon Outlet Menu')
                 .child(
                   S.documentList()
-                    .title('Kandy Items')
-                    .filter('_type == "menuItem" && "kandy" in locations[]->slug.current')
+                    .title('Ceylon Outlet Items')
+                    .filter('_type == "menuItem" && "ceylon-outlet" in locations[]->slug.current')
                 ),
             ])
         ),

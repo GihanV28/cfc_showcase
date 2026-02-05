@@ -15,17 +15,17 @@ export default async function LocationPage() {
   const defaultLocations = [
     {
       _id: '1',
-      name: 'Colombo',
-      slug: 'colombo',
+      name: 'Ceylon Restaurant',
+      slug: 'ceylon-restaurant',
       subtitle: 'Main Branch',
-      telegramHandle: 'ceylon_food_colombo',
+      telegramHandle: 'ceylon_food_restaurant',
     },
     {
       _id: '2',
-      name: 'Kandy',
-      slug: 'kandy',
+      name: 'Ceylon Outlet',
+      slug: 'ceylon-outlet',
       subtitle: 'City Branch',
-      telegramHandle: 'ceylon_food_kandy',
+      telegramHandle: 'ceylon_food_outlet',
     },
   ]
   

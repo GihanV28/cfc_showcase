@@ -16,14 +16,15 @@
 
 ## Project Overview
 
-Ceylon Food Corner (CFC) is a food ordering platform for a Sri Lankan restaurant with two locations (Colombo and Kandy). The platform features:
+Ceylon Food Corner (CFC) is a menu display website for a Sri Lankan restaurant with two locations (Ceylon Restaurant and Ceylon Outlet). The platform features:
 
 - **Location-based menus** - Different items available at each outlet
 - **Multiple menu categories** - Breakfast, Lunch, Dinner, Snacks, Set Menu, Party Menu
-- **Shopping cart** - Add items, adjust quantities, remove items
-- **Telegram integration** - Orders sent via Telegram to restaurant
 - **Admin CMS** - Daily menu management via Sanity.io
 - **Contact form** - Email integration via Resend
+- **View-only interface** - Customers can browse menus and view pricing
+
+**Note:** This is a view-only menu display system. No ordering, cart, or checkout functionality is included.
 
 ---
 
@@ -34,10 +35,9 @@ Ceylon Food Corner (CFC) is a food ordering platform for a Sri Lankan restaurant
 | Frontend | Next.js 14+ (App Router) |
 | Styling | Tailwind CSS |
 | CMS | Sanity.io (Free Tier) |
-| State Management | Zustand |
-| Email | Resend |
+| State Management | Zustand (for location selection) |
+| Email | Resend (for contact form) |
 | Icons | Lucide React |
-| Notifications | Sonner |
 | Hosting | Vercel |
 | Image CDN | Sanity Image CDN |
 
@@ -56,15 +56,13 @@ ceylon-food-corner/
 │   │   │   ├── page.tsx                      # Location selection
 │   │   │   ├── home/
 │   │   │   │   └── page.tsx                  # Landing page
-│   │   │   ├── menu/
+│   │   │   └── menu/
 │   │   │   │   ├── breakfast/page.tsx
 │   │   │   │   ├── lunch/page.tsx
 │   │   │   │   ├── dinner/page.tsx
 │   │   │   │   ├── snacks/page.tsx
 │   │   │   │   ├── set-menu/page.tsx
 │   │   │   │   └── party/page.tsx
-│   │   │   ├── cart/page.tsx
-│   │   │   └── order-success/page.tsx
 │   │   ├── api/
 │   │   │   ├── revalidate/route.ts
 │   │   │   └── contact/route.ts
@@ -85,14 +83,8 @@ ceylon-food-corner/
 │   │   │   ├── MenuCard.tsx
 │   │   │   ├── MenuGrid.tsx
 │   │   │   └── MenuHeader.tsx
-│   │   ├── cart/
-│   │   │   ├── CartItem.tsx
-│   │   │   ├── CartSummary.tsx
-│   │   │   ├── DeliveryForm.tsx
-│   │   │   └── CheckoutButton.tsx
 │   │   ├── location/
-│   │   │   ├── LocationSelector.tsx
-│   │   │   └── LocationDropdown.tsx
+│   │   │   └── LocationSelector.tsx
 │   │   └── ui/
 │   │       ├── Button.tsx
 │   │       ├── Card.tsx
@@ -102,7 +94,6 @@ ceylon-food-corner/
 │   │   │   ├── cartStore.ts
 │   │   │   └── locationStore.ts
 │   │   └── utils/
-│   │       ├── telegram.ts
 │   │       ├── formatters.ts
 │   │       └── cn.ts
 │   ├── sanity/
@@ -186,17 +177,13 @@ NEXT_PUBLIC_SANITY_DATASET=production
 NEXT_PUBLIC_SANITY_API_VERSION=2024-01-01
 SANITY_API_TOKEN=your_api_token
 
-# Resend (Email)
+# Resend (Email) - for contact form
 RESEND_API_KEY=your_resend_api_key
 
-# Telegram
-NEXT_PUBLIC_TELEGRAM_COLOMBO=@ceylon_food_colombo
-NEXT_PUBLIC_TELEGRAM_KANDY=@ceylon_food_kandy
-
-# Site URL
+# Site URL (optional)
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
-# Revalidation Secret
+# Revalidation Secret (optional - for production webhooks)
 REVALIDATION_SECRET=your_random_secret_key
 ```
 
